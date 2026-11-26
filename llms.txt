@@ -1,0 +1,24 @@
+# KBFit
+
+> Herramienta web gratuita que comprime imágenes a un tamaño máximo exacto en KB sin subir los archivos a ningún servidor.
+
+KBFit ajusta la calidad y, si hace falta, la resolución de una imagen hasta dejarla por debajo del límite que exige un formulario, portal de empleo, MMS o marketplace. Todo se procesa en el navegador con la API Canvas; no hay cuentas, ni subidas, ni APIs de pago.
+
+## Hechos clave
+
+- Tamaños habituales: 20 KB, 50 KB, 100 KB, 200 KB y 500 KB.
+- Dimensiones opcionales en píxeles, con recorte central para igualarlas exactamente.
+- Salida JPG (compatible con casi todo) o WebP (conserva transparencia).
+- Procesamiento por lotes con descarga en un único ZIP.
+- Código abierto, estático, sin dependencias externas ni fuentes de terceros.
+
+## Cómo funciona
+
+1. Fijas el límite de KB.
+2. KBFit busca por mitades el mayor nivel de calidad que cabe; si no cabe, reduce la resolución poco a poco.
+3. Descargas la imagen resultante, sin marcas de agua.
+
+## Documentación
+
+- [README](README.md): instalación, despliegue, monetización y captación de usuarios.
+- [Investigación y evidencia](RESEARCH.md): problema real, fuentes y decisión.

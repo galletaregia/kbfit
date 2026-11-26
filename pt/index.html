@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SUSTITUIR https://kbfit.example.com por el dominio real antes de publicar -->
+  <title>KBFit — Comprimir imagens para exatamente 50 KB (sem envio)</title>
+  <meta name="description" content="Comprima uma foto para um tamanho exato em KB (20, 50, 100…) sem enviá-la a nenhum servidor. Ajuste qualidade e dimensões para formulários e portais. Grátis.">
+  <meta name="author" content="KBFit">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#F3F0E9">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://galletaregia.github.io/kbfit/pt/">
+  <link rel="alternate" hreflang="es" href="https://galletaregia.github.io/kbfit/">
+  <link rel="alternate" hreflang="en" href="https://galletaregia.github.io/kbfit/en/">
+  <link rel="alternate" hreflang="fr" href="https://galletaregia.github.io/kbfit/fr/">
+  <link rel="alternate" hreflang="pt" href="https://galletaregia.github.io/kbfit/pt/">
+  <link rel="alternate" hreflang="x-default" href="https://galletaregia.github.io/kbfit/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KBFit">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://galletaregia.github.io/kbfit/pt/">
+  <meta property="og:title" content="KBFit — A foto pesa 4 MB, o formulário pede 50 KB">
+  <meta property="og:description" content="Comprima imagens para um tamanho exato em KB no navegador, sem cadastro nem envio.">
+  <meta property="og:image" content="https://galletaregia.github.io/kbfit/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="KBFit: de uma foto de 4 MB para um arquivo de 50 KB sem sair do navegador">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KBFit — A foto pesa 4 MB, o formulário pede 50 KB">
+  <meta name="twitter:description" content="Comprima imagens para um tamanho exato em KB no navegador, sem cadastro nem envio.">
+  <meta name="twitter:image" content="https://galletaregia.github.io/kbfit/og-image.png">
+  <meta name="twitter:image:alt" content="Antes e depois: de 4 MB para 50 KB">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23171614'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='30' font-weight='bold' text-anchor='middle' fill='%23F3F0E9'%3EKB%3C/text%3E%3C/svg%3E">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://galletaregia.github.io/kbfit/#software",
+        "name": "KBFit",
+        "alternateName": "Compressor de imagens para tamanho exato em KB",
+        "url": "https://galletaregia.github.io/kbfit/",
+        "description": "Ferramenta web que reduz imagens a um tamanho máximo exato em quilobytes, ajustando qualidade e resolução automaticamente, sem enviar os arquivos a nenhum servidor.",
+        "applicationCategory": "UtilitiesApplication",
+        "applicationSubCategory": "Compressão de imagens",
+        "operatingSystem": "Qualquer (navegador web)",
+        "browserRequirements": "Requer JavaScript e HTML5 Canvas",
+        "softwareVersion": "1.0.0",
+        "inLanguage": "es",
+        "isAccessibleForFree": true,
+        "image": "https://galletaregia.github.io/kbfit/og-image.png",
+        "dateModified": "2026-11-26",
+        "featureList": [
+          "Compressão para um tamanho exato em KB",
+          "Processamento local no navegador, sem envios",
+          "Lote de imagens e download em ZIP",
+          "Limites de largura e altura em pixels com recorte opcional",
+          "Saída JPG ou WebP"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR",
+          "url": "https://galletaregia.github.io/kbfit/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://galletaregia.github.io/kbfit/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Por que não simplesmente usar 50% de qualidade?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Porque duas fotos do mesmo peso podem comprimir-se de forma muito distinta: uma com muito detalhe pesa bem mais que outra de cor plana na mesma qualidade. É preciso testar cada arquivo, e é isso que a KBFit faz automaticamente."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Minhas fotos são enviadas a algum servidor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Não. Tudo acontece no seu navegador com a API Canvas. Carregue a página, desconecte a internet e continua funcionando."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "As dimensões mudam?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Não por padrão: os pixels são preservados e só a compressão muda. Se ainda não couber, a resolução é reduzida aos poucos. Você pode definir um máximo nas opções avançadas."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "JPG ou WebP?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Quase todo portal aceita JPG. O WebP mantém a transparência e pesa menos, mas alguns formulários antigos não o aceitam. A codificação WebP demora um pouco mais."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "E se o portal pedir um intervalo de KB?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Informe também o mínimo. Se o resultado ficar aquém, ele é preenchido com segurança (apenas em JPG)."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "@id": "https://galletaregia.github.io/kbfit/#como-funciona",
+        "name": "Como comprimir uma imagem para um tamanho exato em KB",
+        "description": "Método para reduzir uma foto ao limite de peso exigido por um formulário sem perder o enquadramento nem enviar o arquivo a um servidor.",
+        "inLanguage": "es",
+        "image": "https://galletaregia.github.io/kbfit/og-image.png",
+        "totalTime": "PT1M",
+        "estimatedCost": { "@type": "MonetaryAmount", "value": "0", "currency": "EUR" },
+        "tool": { "@type": "HowToTool", "name": "Um navegador web" },
+        "supply": { "@type": "HowToSupply", "name": "Uma imagem JPG, PNG ou WebP" },
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Defina o limite",
+            "text": "Informe os KB exigidos pelo formulário, ou escolha um dos presets de 20, 50, 100, 200 ou 500 KB."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Buscamos por metades",
+            "text": "A ferramenta busca a maior qualidade que cabe nesse peso. Se não couber, reduz a resolução aos poucos."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Baixe",
+            "text": "Você obtém o maior arquivo possível abaixo do limite, sem marcas d’água e sem enviar a imagem a nenhum servidor."
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" id="skip-main" href="#main">Ir para o conteúdo principal</a>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="wordmark" href="#top" aria-label="KBFit, inicio">
+        <span class="wordmark-box">KB</span>
+        <span class="wordmark-name">KBFit</span>
+      </a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#app">Ferramenta</a>
+        <a href="#como-funciona">Método</a>
+        <a href="#faq">Perguntas</a>
+      </nav>
+      <nav class="lang-switch" aria-label="Idioma">
+        <a class="lang" href="../index.html" hreflang="es" lang="es" title="Español">
+          <svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#AA151B"/><rect y="4" width="24" height="8" fill="#F1BF00"/></svg><span>ES</span>
+        </a>
+        <a class="lang" href="../en/index.html" hreflang="en" lang="en" title="English">
+          <svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#012169"/><path d="M0 0 24 16M24 0 0 16" stroke="#fff" stroke-width="4"/><path d="M0 0 24 16M24 0 0 16" stroke="#C8102E" stroke-width="2"/><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="6"/><path d="M12 0v16M0 8h24" stroke="#C8102E" stroke-width="3.5"/></svg><span>EN</span>
+        </a>
+        <a class="lang" href="../fr/index.html" hreflang="fr" lang="fr" title="Français">
+          <svg viewBox="0 0 24 16" aria-hidden="true"><rect width="8" height="16" fill="#002395"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#ED2939"/></svg><span>FR</span>
+        </a>
+        <a class="lang is-current" aria-current="page" href="index.html" hreflang="pt" lang="pt" title="Português">
+          <svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#009C3B"/><path d="M12 1.5 22 8 12 14.5 2 8Z" fill="#FFDF00"/><circle cx="12" cy="8" r="3.1" fill="#002776"/></svg><span>PT</span>
+        </a>
+      </nav>
+      <span class="stamp">Sem envios <span class="stamp-dot" aria-hidden="true"></span></span>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy-col">
+        <p class="kicker"><span class="kicker-rule" aria-hidden="true"></span> Ferramenta 01 — Compressão</p>
+        <h1 id="hero-title">A foto pesa 4 MB.<br>O formulário pede <em>50 KB.</em></h1>
+        <p class="lede">
+          Adivinhar a qualidade não funciona: duas fotos do mesmo peso comprimem-se de forma muito distinta.
+          A KBFit testa valores até encontrar o maior arquivo que o portal realmente aceita.
+        </p>
+        <p class="definition">
+          <strong>O que é a KBFit:</strong> um compressor de imagens que reduz uma foto a um tamanho
+          máximo exato em quilobytes, ajustando qualidade e resolução automaticamente,
+          sem enviar o arquivo a nenhum servidor.
+        </p>
+        <ul class="hero-meta">
+          <li>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8"/></svg>
+            Tamanho exato em KB
+          </li>
+          <li>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8"/></svg>
+            Tudo no seu dispositivo
+          </li>
+          <li>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8"/></svg>
+            Lote e download único
+          </li>
+        </ul>
+      </div>
+
+      <aside class="specimen" aria-label="Exemplo de antes e depois">
+        <div class="specimen-top">
+          <span class="specimen-label">Fig. 1 — Caso típico</span>
+          <span class="specimen-live">Portal · 50 KB</span>
+        </div>
+        <div class="specimen-figures">
+          <div>
+            <span class="figure-caption">Antes</span>
+            <span class="figure-value old">4,0 MB</span>
+          </div>
+          <span class="figure-arrow" aria-hidden="true">→</span>
+          <div>
+            <span class="figure-caption">Depois</span>
+            <span class="figure-value new">50 KB</span>
+          </div>
+        </div>
+        <div class="specimen-rule" aria-hidden="true"></div>
+        <dl class="specimen-specs">
+          <div><dt>Resolução</dt><dd>1400 × 900 px</dd></div>
+          <div><dt>Formato</dt><dd>JPG · sem marca</dd></div>
+          <div><dt>Privacidade</dt><dd>0 arquivos enviados</dd></div>
+        </dl>
+        <p class="specimen-foot">Mesmo enquadramento. Menos peso.</p>
+      </aside>
+    </section>
+
+    <section class="workbench wrap" id="app" aria-labelledby="workbench-title">
+      <h2 class="sr-only" id="workbench-title">Ferramenta para comprimir imagens a um tamanho exato em KB</h2>
+      <!-- 01 · CONTROLES -->
+      <div class="panel panel-controls">
+        <div class="panel-heading">
+          <span class="panel-index">01</span>
+          <h2>Imagens</h2>
+          <span class="panel-count" id="fileCount">0 arquivos</span>
+        </div>
+
+        <div class="dropzone" id="dropzone" tabindex="0" role="button"
+             aria-label="Arraste imagens ou clique para selecioná-las">
+          <input type="file" id="fileInput" class="sr-only" accept="image/*" multiple aria-label="Selecionar imagens" aria-describedby="dropzone-help">
+          <svg class="drop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+          </svg>
+          <p>Arraste suas imagens aqui ou <span class="inline-link">procure</span></p>
+          <small id="dropzone-help">JPG, PNG ou WebP · máx. 20 MB por arquivo</small>
+        </div>
+
+        <ul class="file-list" id="fileList" aria-live="polite"></ul>
+
+        <div class="hairline" aria-hidden="true"></div>
+
+        <div class="panel-heading">
+          <span class="panel-index">02</span>
+          <h2>Alvo</h2>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="targetKb">Máximo <span class="unit">KB</span></label>
+            <input type="number" id="targetKb" value="50" min="1" max="20000" inputmode="numeric" aria-describedby="targetHint">
+          </div>
+          <div class="field">
+            <label for="minKb">Mínimo <span class="optional">opcional</span></label>
+            <input type="number" id="minKb" value="" min="1" max="20000" placeholder="—" inputmode="numeric">
+          </div>
+        </div>
+
+        <div class="presets" id="presets" aria-label="Tamanhos habituais">
+          <button type="button" data-kb="20">20 KB</button>
+          <button type="button" data-kb="50" class="active">50 KB</button>
+          <button type="button" data-kb="100">100 KB</button>
+          <button type="button" data-kb="200">200 KB</button>
+          <button type="button" data-kb="500">500 KB</button>
+        </div>
+        <p class="hint" id="targetHint">Alvo: 50 KB (51.200 bytes) por imagem.</p>
+
+        <details class="advanced" id="advanced">
+          <summary><span class="summary-label">Opções avançadas</span><span class="summary-mark" aria-hidden="true"></span></summary>
+          <div class="advanced-body">
+            <div class="field-row">
+              <div class="field">
+                <label for="maxW">Largura máx. <span class="unit">px</span></label>
+                <input type="number" id="maxW" min="16" max="8000" placeholder="Sem limite" inputmode="numeric">
+              </div>
+              <div class="field">
+                <label for="maxH">Altura máx. <span class="unit">px</span></label>
+                <input type="number" id="maxH" min="16" max="8000" placeholder="Sem limite" inputmode="numeric">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="format">Formato de saída</label>
+                <div class="select-wrap">
+                  <select id="format">
+                    <option value="image/jpeg">JPG — universal</option>
+                    <option value="image/webp">WebP — mantém transparência</option>
+                  </select>
+                </div>
+              </div>
+              <fieldset class="checks">
+                <legend>Tratamento</legend>
+                <label class="check-field"><input type="checkbox" id="stripMeta" checked><span>Remover metadados EXIF</span></label>
+                <label class="check-field"><input type="checkbox" id="cropToFit"><span>Recortar para dimensões exatas</span></label>
+              </fieldset>
+            </div>
+          </div>
+        </details>
+
+        <button type="button" class="btn-primary" id="compressBtn" disabled>
+          <span class="btn-label">Comprimir imagens</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5"/></svg>
+        </button>
+
+        <div class="progress-wrap" id="progressWrap" role="status" aria-live="polite" hidden>
+          <div class="progress-track" id="progressTrack" role="progressbar" aria-label="Progresso da compressão" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+          <span id="progressText">Preparando…</span>
+        </div>
+
+        <p class="privacy-note">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.5" y="7" width="11" height="7" rx="1"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>
+          Os arquivos nunca saem do navegador. Você pode desconectar a internet.
+        </p>
+      </div>
+
+      <!-- 03 · RESULTADOS -->
+      <div class="panel panel-results">
+        <div class="panel-heading">
+          <span class="panel-index">03</span>
+          <h2>Resultados</h2>
+          <button type="button" class="btn-ghost" id="downloadAll" disabled>Baixar tudo .zip</button>
+        </div>
+
+        <div class="empty-state" id="emptyState">
+          <span class="empty-mark" aria-hidden="true">—</span>
+          <h3>Ainda não há resultados</h3>
+          <p>Adicione imagens e clique em comprimir. O antes e depois de cada arquivo aparecerão aqui.</p>
+        </div>
+
+        <div class="results-list" id="resultsList" role="list" aria-live="polite" aria-label="Imagens comprimidas"></div>
+      </div>
+    </section>
+
+    <section class="method wrap" id="como-funciona" aria-labelledby="method-title">
+      <div class="section-head">
+        <p class="kicker"><span class="kicker-rule" aria-hidden="true"></span> O método</p>
+        <h2 id="method-title">Não adivinhamos a qualidade. Buscamos.</h2>
+        <p>Dois JPG de 100 KB podem precisar de qualidades muito distintas. Por isso cada imagem é processada separadamente.</p>
+      </div>
+      <ol class="method-steps">
+        <li><span class="method-num">1</span><h3>Defina o limite</h3><p>Os KB exigidos pelo formulário, ou um preset.</p></li>
+        <li><span class="method-num">2</span><h3>Buscamos por metades</h3><p>Encontramos a maior qualidade que cabe. Se não couber, reduzimos a resolução aos poucos.</p></li>
+        <li><span class="method-num">3</span><h3>Baixe</h3><p>O maior arquivo possível abaixo do limite. Sem marcas d’água.</p></li>
+      </ol>
+
+      <div class="comparison">
+        <h3>Compressão manual versus KBFit</h3>
+        <table>
+          <caption class="sr-only">Comparação entre ajustar a imagem manualmente e usar a KBFit</caption>
+          <thead>
+            <tr><th scope="col">Critério</th><th scope="col">Manualmente</th><th scope="col">KBFit</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Nível de qualidade</th><td>Vários testes até acertar o peso</td><td>Busca binária automática</td></tr>
+            <tr><th scope="row">Privacidade</th><td>Depende do programa ou site usado</td><td>O arquivo não sai do navegador</td></tr>
+            <tr><th scope="row">Várias imagens</th><td>Uma por uma</td><td>Lote e download em ZIP</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="faq wrap" id="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <p class="kicker"><span class="kicker-rule" aria-hidden="true"></span> Perguntas frequentes</p>
+        <h2 id="faq-title">O que falha em outros compressores</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Por que não simplesmente usar 50% de qualidade?</summary>
+          <p>Porque duas fotos do mesmo peso podem comprimir-se de forma muito distinta: uma com muito detalhe pesa bem mais que outra de cor plana na mesma qualidade. É preciso testar cada arquivo, e é isso que a KBFit faz automaticamente.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Minhas fotos são enviadas a algum servidor?</summary>
+          <p>Não. Tudo acontece no seu navegador com a API Canvas. Carregue a página, desconecte a internet e continua funcionando.</p>
+        </details>
+        <details class="faq-item">
+          <summary>As dimensões mudam?</summary>
+          <p>Não por padrão: os pixels são preservados e só a compressão muda. Se ainda não couber, a resolução é reduzida aos poucos. Você pode definir um máximo nas opções avançadas.</p>
+        </details>
+        <details class="faq-item">
+          <summary>JPG ou WebP?</summary>
+          <p>Quase todo portal aceita JPG. O WebP mantém a transparência e pesa menos, mas alguns formulários antigos não o aceitam. A codificação WebP demora um pouco mais.</p>
+        </details>
+        <details class="faq-item">
+          <summary>E se o portal pedir um intervalo de KB?</summary>
+          <p>Informe também o mínimo. Se o resultado ficar aquém, ele é preenchido com segurança (apenas em JPG).</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="shortcuts wrap" aria-labelledby="shortcuts-title">
+      <h2 id="shortcuts-title">Atalhos</h2>
+      <p>Abrem a ferramenta com o tamanho já definido:</p>
+      <div class="shortcut-links">
+        <a href="?kb=20">Comprimir para 20 KB <span aria-hidden="true">↗</span></a>
+        <a href="?kb=50">Comprimir para 50 KB <span aria-hidden="true">↗</span></a>
+        <a href="?kb=100">Comprimir para 100 KB <span aria-hidden="true">↗</span></a>
+        <a href="?kb=200">Comprimir para 200 KB <span aria-hidden="true">↗</span></a>
+        <a href="?kb=50&amp;w=400&amp;h=514&amp;crop=1">Foto 400 × 514 <span aria-hidden="true">↗</span></a>
+        <a href="?kb=100&amp;w=600&amp;h=600&amp;crop=1">Foto quadrada 600 × 600 <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <span class="wordmark-box">KB</span>
+        <p>Uma ferramenta pequena para um problema irritante.</p>
+      </div>
+      <p class="footer-note">Sem contas · Sem rastreadores · Sem envios</p>
+    </div>
+  </footer>
+
+  <script src="../zip.js" defer></script>
+  <script src="../app.js" defer></script>
+</body>
+</html>
