@@ -60,7 +60,15 @@ También funciona con `npx serve` o cualquier servidor estático.
 
 ## Despliegue
 
-Cualquier hosting estático sirve:
+**Ya está desplegado y funcionando con GitHub Pages (gratis):**
+
+- Repositorio: `https://github.com/galletaregia/kbfit`
+- Sitio: **https://galletaregia.github.io/kbfit/**
+- Idiomas: `/kbfit/` · `/kbfit/en/` · `/kbfit/fr/` · `/kbfit/pt/`
+- Fuente: rama `main`, carpeta raíz. HTTPS forzado por GitHub.
+- Cada push a `main` vuelve a publicar el sitio automáticamente.
+
+Cualquier otro hosting estático sirve:
 
 | Hosting | Pasos |
 |---|---|
@@ -153,9 +161,9 @@ La decisión se apoyó en los skills `ui-ux-pro-max` (estilos `e-ink-paper` y `b
 
 ## SEO, metadatos y accesibilidad
 
-### Antes de publicar (importante)
+### Dominio y canonical
 
-El código usa `https://galletaregia.github.io/kbfit/` como dominio de ejemplo en `index.html` (canonical, hreflang, OG, Twitter y JSON-LD), `robots.txt` y `sitemap.xml`. **Sustituye esa cadena por tu dominio real** en esos cuatro archivos. Está marcado con un comentario en el `<head>`.
+El canonical, los hreflang, OG/Twitter y el JSON-LD ya apuntan a `https://galletaregia.github.io/kbfit/`, igual que `robots.txt` y `sitemap.xml`. Si más adelante usas un dominio propio, cambia esa cadena en los cuatro HTML, `robots.txt`, `sitemap.xml` y la constante `DOMAIN` de `tests/build_locales.py`, y vuelve a generar.
 
 ### Qué se ha implementado
 
